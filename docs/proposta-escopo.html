@@ -1,0 +1,488 @@
+<title>Escopo Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --background: oklch(0.99 0.005 106);
+    --foreground: oklch(0.15 0.01 106);
+    --card: oklch(1 0 0);
+    --muted: oklch(0.96 0.01 106);
+    --muted-foreground: oklch(0.5 0.01 106);
+    --primary: #194189;
+    --primary-foreground: oklch(0.99 0.005 106);
+    --accent: oklch(0.55 0.15 264);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.99 0.005 106);
+    --border: oklch(0.9 0.01 106);
+    --radius: 0.75rem;
+
+    --primary-soft: color-mix(in oklch, var(--primary) 12%, var(--card));
+    --primary-line: color-mix(in oklch, var(--primary) 40%, var(--card));
+    --destructive-soft: color-mix(in oklch, var(--destructive) 14%, var(--card));
+    --destructive-line: color-mix(in oklch, var(--destructive) 45%, var(--card));
+
+    --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background: oklch(0.15 0.01 106);
+      --foreground: oklch(0.99 0.005 106);
+      --card: oklch(0.18 0.01 106);
+      --muted: oklch(0.25 0.01 106);
+      --muted-foreground: oklch(0.65 0.01 106);
+      --primary: #3f6fc4;
+      --primary-foreground: oklch(0.99 0.005 106);
+      --accent: oklch(0.65 0.15 264);
+      --destructive: oklch(0.65 0.2 27.325);
+      --destructive-foreground: oklch(0.15 0.01 106);
+      --border: oklch(0.3 0.01 106);
+
+      --primary-soft: color-mix(in oklch, var(--primary) 20%, var(--card));
+      --primary-line: color-mix(in oklch, var(--primary) 50%, var(--card));
+      --destructive-soft: color-mix(in oklch, var(--destructive) 20%, var(--card));
+      --destructive-line: color-mix(in oklch, var(--destructive) 50%, var(--card));
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --background: oklch(0.15 0.01 106);
+    --foreground: oklch(0.99 0.005 106);
+    --card: oklch(0.18 0.01 106);
+    --muted: oklch(0.25 0.01 106);
+    --muted-foreground: oklch(0.65 0.01 106);
+    --primary: #3f6fc4;
+    --primary-foreground: oklch(0.99 0.005 106);
+    --accent: oklch(0.65 0.15 264);
+    --destructive: oklch(0.65 0.2 27.325);
+    --destructive-foreground: oklch(0.15 0.01 106);
+    --border: oklch(0.3 0.01 106);
+
+    --primary-soft: color-mix(in oklch, var(--primary) 20%, var(--card));
+    --primary-line: color-mix(in oklch, var(--primary) 50%, var(--card));
+    --destructive-soft: color-mix(in oklch, var(--destructive) 20%, var(--card));
+    --destructive-line: color-mix(in oklch, var(--destructive) 50%, var(--card));
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3.5rem 1.75rem 4.5rem;
+  }
+
+  /* ---------- letterhead ---------- */
+  .letterhead {
+    border-top: 3px solid var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin: 0 0 0.6rem;
+  }
+
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    margin: 0 0 0.85rem;
+    text-wrap: balance;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .meta-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 0.2rem;
+  }
+
+  .meta-item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .meta-item .fill {
+    color: var(--muted-foreground);
+    border-bottom: 1px dashed var(--border);
+    display: inline-block;
+    min-width: 8ch;
+  }
+
+  /* ---------- intro ---------- */
+  .intro {
+    max-width: 62ch;
+    font-size: 1.02rem;
+    font-weight: 300;
+    color: var(--muted-foreground);
+    margin-bottom: 2.75rem;
+  }
+
+  .intro strong { color: var(--foreground); font-weight: 600; }
+
+  /* ---------- section headers ---------- */
+  .section {
+    margin-bottom: 2.75rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag--included { background: var(--primary-soft); color: var(--primary); }
+  .tag--separate { background: var(--destructive-soft); color: var(--destructive); }
+
+  .section-head h2 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    letter-spacing: 0.005em;
+    margin: 0;
+    color: var(--foreground);
+  }
+
+  .section-sub {
+    font-size: 0.88rem;
+    color: var(--muted-foreground);
+    margin: -0.6rem 0 1.25rem;
+  }
+
+  /* ---------- checklist (included) ---------- */
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.96rem;
+  }
+
+  .check {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.15rem;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ---------- ledger (separate services) ---------- */
+  .ledger {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1.5rem;
+    align-items: start;
+    padding: 1rem 0 1rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--destructive-line);
+  }
+
+  .ledger-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--foreground);
+  }
+
+  .ledger-desc {
+    grid-column: 1 / 2;
+    font-size: 0.89rem;
+    font-weight: 300;
+    color: var(--muted-foreground);
+    margin-top: 0.25rem;
+    max-width: 48ch;
+  }
+
+  .ledger-value {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted-foreground);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-value .fill {
+    display: inline-block;
+    min-width: 9ch;
+    border-bottom: 1px dashed var(--border);
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 480px) {
+    .ledger-row {
+      grid-template-columns: 1fr;
+    }
+    .ledger-value {
+      grid-row: auto;
+      text-align: left;
+      margin-top: 0.4rem;
+    }
+  }
+
+  /* ---------- urgency callout ---------- */
+  .callout {
+    background: var(--destructive-soft);
+    border: 1px solid var(--destructive-line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+  }
+
+  .callout .callout-head {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--destructive);
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+  }
+
+  .callout p { margin: 0; color: var(--foreground); font-weight: 300; }
+  .callout strong { color: var(--destructive); font-weight: 600; }
+
+  /* ---------- sign-off ---------- */
+  .signoff {
+    margin-top: 3.25rem;
+    padding-top: 1.75rem;
+    border-top: 3px solid var(--primary);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .signoff-block .label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 1.6rem;
+  }
+
+  .signoff-line {
+    border-bottom: 1px solid var(--muted-foreground);
+    height: 1.6rem;
+  }
+
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="letterhead">
+    <p class="kicker">Proposta de escopo &mdash; desenvolvimento web</p>
+    <h1>Escopo &amp; Serviços</h1>
+    <dl class="meta-grid">
+      <div class="meta-item">
+        <dt>Cliente</dt>
+        <dd>Cleo Jeferson Inacio Terme</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Projeto</dt>
+        <dd>Atona Investimentos</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Data</dt>
+        <dd>18 de agosto de 2026</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Status</dt>
+        <dd>Desenvolvimento entregue</dd>
+      </div>
+    </dl>
+  </header>
+
+  <p class="intro">
+    O <strong>desenvolvimento</strong> do site já foi entregue. Para ele entrar no ar, falta
+    apenas contratar os <strong>serviços abaixo</strong>, à parte do desenvolvimento. A separação
+    existe porque domínio, hospedagem, banco de dados, e-mail, backup e suporte são fornecidos
+    à parte e têm custo recorrente próprio.
+  </p>
+
+  <section class="section">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>Desenvolvimento</h2>
+      <span class="tag tag--included">Incluído</span>
+    </div>
+    <ul class="checklist">
+      <li><span class="check">&#10003;</span> Codificação do site (layout, funcionalidades, integrações de frontend)</li>
+      <li><span class="check">&#10003;</span> Ajustes e revisões durante a construção</li>
+      <li><span class="check">&#10003;</span> Testes e entrega do código pronto para publicação</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>Serviços</h2>
+      <span class="tag tag--separate">Contratação à parte</span>
+    </div>
+    <p class="section-sub">Necessários para o site sair do código, ficar acessível na internet e continuar no ar.</p>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Domínio</div>
+          <div class="ledger-desc">Registro do endereço do site .com.br &mdash; valor do Registro.br, a consultar em registro.br.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">40,00</span> /ano</div>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Hospedagem</div>
+          <div class="ledger-desc">Servidor onde o site roda, com SSL e monitoramento.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">40,00</span> /m&ecirc;s</div>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Serviço de e-mail</div>
+          <div class="ledger-desc">Envio automático de e-mails (ex: resultado da simulação para o lead), incluindo configuração e monitoramento.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">20,00</span> /m&ecirc;s</div>
+      </div>
+      
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Banco de dados</div>
+          <div class="ledger-desc">Armazenamento seguro dos dados do site e dos formulários preenchidos pelos usuários.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">70,00</span> /m&ecirc;s</div>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Backup</div>
+          <div class="ledger-desc">Cópias automáticas do site e restauração em caso de falha ou perda de dados.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">20,00</span> /m&ecirc;s</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>Pagamento</h2>
+    </div>
+    <ul class="checklist">
+      <li><span class="check">&#10003;</span> PIX &mdash; chave: 467.985.268-29</li>
+      <li><span class="check">&#10003;</span> Faturas cobradas no dia 15 de cada mês</li>
+      <li><span class="check">&#10003;</span> Tolerância de 1 mês em caso de atraso &mdash; após esse período, o site fica temporariamente indisponível até a regularização</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>Suporte e Manutenção</h2>
+    </div>
+    <ul class="checklist">
+      <li><span class="check">&#10003;</span> Correção de bugs, pequenos ajustes e acompanhamento de métricas</li>
+      <li><span class="check">&#10003;</span> Suporte via WhatsApp ou e-mail comercial</li>
+      <li><span class="check">&#10003;</span> Relatórios mensais de desempenho mediante solicitação</li>
+    </ul>
+
+    <p class="section-sub" style="margin-top: 1.5rem;">Duas formas de cobrança &mdash; escolher uma.</p>
+    <div class="ledger">
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Plano mensal fixo</div>
+          <div class="ledger-desc">Suporte contínuo, com monitoramento de métricas e relatório mensal inclusos &mdash; sem cobrança por hora avulsa.</div>
+        </div>
+        <div class="ledger-value">R$ <span class="fill">200,00</span> /m&ecirc;s</div>
+      </div>
+
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-name">Hora avulsa</div>
+          <div class="ledger-desc">Sem plano fixo &mdash; cobrado por hora de desenvolvimento sob demanda.</div>
+        </div>
+        <div class="ledger-value">R$ 60,00 /hora</div>
+      </div>
+    </div>
+  </section>
+
+</div>

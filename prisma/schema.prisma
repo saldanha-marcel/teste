@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Segmento {
+  imovel
+  veiculo
+  investimento
+}
+
+enum StatusCota {
+  disponivel
+  reservada
+  vendida
+}
+
+model CartaContemplada {
+  id             String   @id @default(cuid())
+  codCota        String
+  categoria      String
+  segmento       String
+  credito        Float
+  entrada        Float?
+  numParcelas    Int
+  valorParcela   Float
+  saldoDevedor   Float
+  fundoComum     Float?
+  refGarantia    String?
+  administradora String
+  status         String
+  destaque       Boolean  @default(false)
+  ordem          Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("cartas_contempladas")
+}
