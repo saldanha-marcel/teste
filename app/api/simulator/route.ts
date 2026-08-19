@@ -6,7 +6,7 @@ import { simulations } from "@/fake-db"
 
 export const runtime = "nodejs"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 
 export async function POST(req: Request) {
   try {
@@ -134,15 +134,17 @@ export async function POST(req: Request) {
     // Falha no envio do e-mail não deve derrubar a simulação, que já foi
     // calculada e salva acima — só registra o erro e segue.
     try {
-      const response = await resend.emails.send({
-        from: "Atona <onboarding@resend.dev>",
-        to: ["armando2019ti@gmail.com"],
-        subject: "Nova simulação de consórcio - Atona",
-        html: emailHtml,
-      })
+      if (resend) {
+        const response = await resend.emails.send({
+          from: "Atona <onboarding@resend.dev>",
+          to: ["armando2019ti@gmail.com"],
+          subject: "Nova simulação de consórcio - Atona",
+          html: emailHtml,
+        })
 
-      if (response.error) {
-        console.error("Erro Resend:", response.error)
+        if (response.error) {
+          console.error("Erro Resend:", response.error)
+        }
       }
     } catch (err) {
       console.error("Erro ao enviar e-mail via Resend:", err)
